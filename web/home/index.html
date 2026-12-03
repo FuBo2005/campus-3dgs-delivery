@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>教学楼虚拟导览 · 选择场景</title>
+<style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+        background: radial-gradient(1200px 600px at 20% -10%, #1a2233 0%, #0b0d12 55%, #08090c 100%);
+        color: #e6ecf5;
+        font: 15px/1.65 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        padding: 40px 22px 64px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .5px; }
+    .sub { margin: 0 0 24px; color: #93a1b5; font-size: 13.5px; }
+    #langSwitch { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #121722; border: 1px solid #232c3c; flex: none; }
+    #langSwitch button { padding: 5px 10px; border: 0; border-radius: 6px; background: transparent; color: #8b98ab; font-size: 12.5px; cursor: pointer; }
+    #langSwitch button.on { background: #3b6fc4; color: #fff; }
+    .search {
+        width: 100%; padding: 12px 16px; border-radius: 11px;
+        border: 1px solid #2a3446; background: #131824; color: #e6ecf5;
+        font-size: 14.5px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .search:focus { border-color: #4a7fd4; box-shadow: 0 0 0 3px rgba(74,127,212,.18); }
+    .search::placeholder { color: #6d7a8d; }
+    h2 { margin: 32px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; color: #7f8ea3; text-transform: uppercase; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .card {
+        position: relative; display: block; padding: 15px 16px 14px; border-radius: 13px;
+        border: 1px solid #232c3c; background: linear-gradient(180deg, #151b27 0%, #11161f 100%);
+        text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, background .15s;
+    }
+    .card:hover { border-color: #4a7fd4; transform: translateY(-1px); background: linear-gradient(180deg,#18202e,#121821); }
+    .card .t { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .card .s { font-size: 12.5px; color: #8b98ab; }
+    .rooms { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .rooms span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #1d2735; border: 1px solid #2b3749; color: #9fb4d0; }
+    .rooms span.building { color: #7f93ad; border-style: dashed; }
+    .empty { color: #6d7a8d; font-size: 13px; padding: 14px 2px; }
+    .foot { margin-top: 36px; color: #5f6b7d; font-size: 12px; }
+    .navbox {
+        margin-top: 14px; padding: 16px 18px 14px; border-radius: 13px;
+        border: 1px solid #232c3c; background: linear-gradient(180deg, #131926 0%, #0f141d 100%);
+    }
+    .navbox h3 { margin: 0 0 10px; font-size: 12.5px; letter-spacing: 1.1px; color: #8ea6c6; text-transform: uppercase; font-weight: 600; }
+    .navrow { margin-bottom: 10px; }
+    .navrow label { display: block; font-size: 11.5px; color: #8496ad; margin: 0 0 5px 2px; }
+    .navrow input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #2a3446; background: #0e131c; color: #e6ecf5; font-size: 14px; outline: none; }
+    .navrow input:focus { border-color: #4a7fd4; box-shadow: 0 0 0 3px rgba(74,127,212,.18); }
+    #navGo {
+        width: 100%; margin-top: 4px; padding: 11px 14px; border-radius: 10px; cursor: pointer;
+        border: 1px solid rgba(90,169,255,.55); background: rgba(90,169,255,.18); color: #cfe3ff; font-size: 14px;
+    }
+    #navGo:hover { background: rgba(90,169,255,.3); border-color: #5aa9ff; color: #fff; }
+    #navHint { margin: 9px 2px 0; font-size: 11.5px; color: #6d7a8d; }
+    [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<script src="./i18n-data.js"></script>
+<div class="wrap">
+    <div class="top">
+        <div>
+            <h1 id="title">教学楼虚拟导览</h1>
+            <p class="sub" id="subtitle"></p>
+        </div>
+        <div id="langSwitch"></div>
+    </div>
+
+    <input id="q" class="search" type="search" autocomplete="off" aria-label="search">
+
+    <section class="navbox" id="navBox">
+        <h3 id="navTitle"></h3>
+        <div class="navrow">
+            <label for="navFrom" id="navFromLabel"></label>
+            <input id="navFrom" type="text" autocomplete="off">
+        </div>
+        <div class="navrow">
+            <label for="navTo" id="navToLabel"></label>
+            <input id="navTo" type="text" autocomplete="off">
+        </div>
+        <button id="navGo" type="button"></button>
+        <p id="navHint"></p>
+    </section>
+
+    <h2 id="tourGroup"></h2>
+    <div id="tourGrid" class="grid"></div>
+    <p id="tourEmpty" class="empty" hidden></p>
+
+    <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(function () {
+    const C = window.CAMPUS;
+    const L = () => C.lang;
+    const q = document.getElementById("q");
+    const tourGrid = document.getElementById("tourGrid");
+    const tourEmpty = document.getElementById("tourEmpty");
+
+    function chips(item) {
+        const el = document.createElement("div");
+        el.className = "rooms";
+        const tag = document.createElement("span");
+        tag.className = "building";
+        tag.textContent = C.COMMON[L()];
+        el.appendChild(tag);
+        (item.rooms[L()] || []).forEach((r) => {
+            const s = document.createElement("span");
+            s.textContent = r;
+            el.appendChild(s);
+        });
+        return el;
+    }
+
+    function card(href, name, desc, item) {
+        const a = document.createElement("a");
+        a.className = "card";
+        a.href = href;
+        const t = document.createElement("div");
+        t.className = "t";
+        t.textContent = name;
+        const s = document.createElement("div");
+        s.className = "s";
+        s.textContent = desc;
+        a.appendChild(t);
+        a.appendChild(s);
+        if (item) a.appendChild(chips(item));
+        return a;
+    }
+
+    function render() {
+        const kw = q.value.trim();
+        const U = C.UI;
+        document.getElementById("title").textContent = U.title[L()];
+        document.getElementById("subtitle").textContent = U.subtitle[L()];
+        document.getElementById("tourGroup").textContent = U.tourGroup[L()];
+        document.getElementById("foot").textContent = U.foot[L()];
+        q.placeholder = U.search[L()];
+        tourEmpty.textContent = U.tourEmpty[L()];
+        document.documentElement.lang = L() === "zh" ? "zh-CN" : L();
+
+        tourGrid.innerHTML = "";
+        const sites = C.SITES.filter((s) => C.match(s, kw));
+        sites.forEach((s) => {
+            tourGrid.appendChild(card(
+                "../cite/campus/tour.html?site=" + s.n + "&lang=" + L(),
+                s.name[L()],
+                (s.rooms[L()] || []).join(" / ") || C.COMMON[L()],
+                s
+            ));
+        });
+        tourEmpty.hidden = sites.length > 0;
+
+        document.getElementById("navTitle").textContent = U.navTitle[L()];
+        document.getElementById("navFromLabel").textContent = U.fromLabel[L()];
+        document.getElementById("navToLabel").textContent = U.toLabel[L()];
+        document.getElementById("navFrom").placeholder = U.fromPh[L()];
+        document.getElementById("navTo").placeholder = U.toPh[L()];
+        document.getElementById("navGo").textContent = U.startNav[L()];
+        document.getElementById("navHint").textContent = U.navHint[L()];
+    }
+
+    // 把「教室号 / 关键词」解析成站点编号；解析不出返回 null
+    function resolveRoom(text) {
+        const q2 = (text || "").trim();
+        if (!q2) return null;
+        const hit = C.SITES.filter((s) => C.match(s, q2));
+        return hit.length ? hit[0].n : null;
+    }
+
+    function startNav() {
+        const fromEl = document.getElementById("navFrom");
+        const toEl = document.getElementById("navTo");
+        const to = resolveRoom(toEl.value);
+        const toBad = document.getElementById("navHint");
+        if (!to) {
+            toEl.focus();
+            toBad.textContent = C.UI.navHint[L()];
+            toBad.style.color = "#e0a33a";
+            return;
+        }
+        const url = "../cite/campus/tour.html?to=" + encodeURIComponent(toEl.value.trim()) +
+                    "&lang=" + L() + "&from=" + encodeURIComponent(fromEl.value.trim());
+        location.href = url;
+    }
+
+    function renderLangSwitch() {
+        const box = document.getElementById("langSwitch");
+        box.innerHTML = "";
+        C.LANGS.forEach((lg) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = { zh: "中文", ru: "Русский", en: "English" }[lg];
+            b.classList.toggle("on", lg === L());
+            b.addEventListener("click", () => { C.setLang(lg); renderLangSwitch(); render(); });
+            box.appendChild(b);
+        });
+    }
+
+    q.addEventListener("input", render);
+    q.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const first = tourGrid.querySelector(".card");
+        if (first) location.href = first.href;
+    });
+    document.getElementById("navGo").addEventListener("click", startNav);
+    document.getElementById("navTo").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startNav();
+    });
+    document.addEventListener("campus:langchange", render);
+
+    renderLangSwitch();
+    render();
+})();
+</script>
+</body>
+</html>
