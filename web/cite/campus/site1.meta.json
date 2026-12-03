@@ -1,0 +1,44 @@
+{
+  "name": "站点 1（重训 223张/174241点）",
+  "url": "./site1.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.6616,
+      1.7776,
+      2.688
+    ],
+    "lookAt": [
+      -0.4,
+      2.51,
+      0.86
+    ],
+    "lookUp": [
+      -0.01,
+      -0.8861,
+      -0.4633
+    ],
+    "fov": 71.5
+  },
+  "player": {
+    "position": [
+      -0.6616,
+      1.7776,
+      2.688
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

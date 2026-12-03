@@ -1,0 +1,41 @@
+{
+  "_readme": [
+    "自动生成：由 site1.meta.json 的机位 + gsbox 生成的 LOD 分块组成。",
+    "原 folder 里的 site1.ply 未改动，这里只是网页加载用的替代入口。"
+  ],
+  "name": "站点 1（重训 223张/174241点）",
+  "url": "./site1_lod/lod-meta.json",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.6616,
+      1.7776,
+      2.688
+    ],
+    "lookAt": [
+      -0.4,
+      2.51,
+      0.86
+    ],
+    "lookUp": [
+      -0.01,
+      -0.8861,
+      -0.4633
+    ],
+    "fov": 71.5
+  },
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": [],
+  "enableRotate": false,
+  "enableZoom": false,
+  "enablePan": false,
+  "enableKeyboard": false,
+  "maxRenderCountOfPc": 3000000,
+  "background": "#0a0a0c",
+  "minPolarAngle": 0.05,
+  "maxPolarAngle": 3.0907963267948966
+}
